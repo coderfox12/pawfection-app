@@ -18,6 +18,7 @@ Details: [docs/product/demo-mode.md](docs/product/demo-mode.md)
 |---|---|
 | [PROJECT_KNOWLEDGE.md](PROJECT_KNOWLEDGE.md) | The business idea, the numbers and the decisions from our presentations. **Read this first.** |
 | [docs/product/demo-mode.md](docs/product/demo-mode.md) | **What we build now:** the demo for the presentation, scene by scene. |
+| [docs/product/test-logic.md](docs/product/test-logic.md) | The rules of the test: phases, when which food is added, how we measure. Based on vet studies. |
 | [docs/product/mvp-scope.md](docs/product/mvp-scope.md) | The full product idea for step 1 (for later). |
 | [docs/decisions/0001-tech-stack.md](docs/decisions/0001-tech-stack.md) | Which technology we use and why. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How we work together in this repository. |
@@ -25,9 +26,12 @@ Details: [docs/product/demo-mode.md](docs/product/demo-mode.md)
 ## What the app does (step 1 / MVP)
 
 1. **Start:** The owner creates a profile for the dog and scans the old food. The app suggests a new protein and a new side (for example horse and millet).
-2. **Elimination phase (8 weeks):** The dog eats only these two ingredients. The owner fills in a short diary every day (about 30 seconds).
-3. **Reintroduction phase:** One ingredient comes back every 14 days. The diary shows if the dog reacts.
-4. **Result:** A list of safe and not-safe ingredients, and a report for the vet.
+2. **Elimination phase (up to 8 weeks):** The dog eats only these two ingredients plus a protein-free nutrient premix. The owner fills in a short diary every day (about 30 seconds).
+3. **Provocation (up to 14 days):** The old food comes back. Only if the dog gets worse, and better again on the diet, is it a food allergy.
+4. **Single ingredients:** One ingredient at a time, up to 14 days each. The diary shows if the dog reacts.
+5. **Result:** A list of tolerated and not-tolerated ingredients, and a report for the vet.
+
+The full rules: [docs/product/test-logic.md](docs/product/test-logic.md)
 
 Main tabs: **Today · Diary · List · Report**
 

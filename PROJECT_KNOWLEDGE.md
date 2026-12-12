@@ -97,6 +97,7 @@ The rate comes from dogs at the vet. Applied to all dogs, it is an estimate, not
 
 - The elimination diet lasts at least 8 weeks (Olivry et al. 2015).
 - The whole test takes about **4 months** (8 weeks of diet, then one ingredient back every 14 days).
+- *Update after the research (Dec 2026):* the vet literature needs a provocation with the old food first, and each ingredient takes about 3 weeks. Realistic: 3–4 months to the provocation result, 6–12 months for the full list. See [docs/product/test-logic.md](docs/product/test-logic.md).
 - App screen from the presentation: “Day 17 of 56 – Elimination phase. Horse. Nothing else.” Tabs: **Today, Diary, List, Report**. Actions: “Fill in today’s diary”, “Scan a new pack (code on the back)”.
 
 **Step 1 ecosystem – “Partners make. We guide.”**
@@ -263,7 +264,8 @@ Still valid from the elevator pitch:
 | Term | Meaning |
 |---|---|
 | Elimination diet | The dog eats only one new protein and one new side for at least 8 weeks, until symptoms go down. |
-| Provocation / reintroduction | Old ingredients come back one by one (every 14 days) to see which one causes a reaction. |
+| Provocation | The whole old food comes back for up to 14 days. A reaction, and improvement again on the diet, points to a food allergy. |
+| Single-ingredient challenge | After the provocation, one ingredient at a time comes back (up to 14 days each) to build the list. |
 | Novel protein | A protein the dog has never eaten before (e.g. horse, insect, kangaroo). |
 | Partner pack | A single-ingredient food from an existing maker, bought in a shop. |
 | Co-packer | A factory that produces food for another brand (e.g. Landguth). |
