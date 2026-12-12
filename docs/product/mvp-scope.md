@@ -6,15 +6,18 @@
 Goal: an owner can run the whole test with the app and ends with a list of safe ingredients and a report for the vet.
 
 Background: [PROJECT_KNOWLEDGE.md](../../PROJECT_KNOWLEDGE.md), sections 5 and 11.
+Test rules: [test-logic.md](test-logic.md).
 
 ## User journey
 
 | Phase | Duration | What the owner does in the app |
 |---|---|---|
-| Onboarding | Day 1 | Creates an account and a dog profile. Scans the old food. Gets a test plan (one new protein + one new side). Gets links to the partner packs. |
-| Elimination | Week 1–8 (56 days) | Feeds only the two ingredients. Fills in the diary every day (about 30 seconds). Scans each new pack. |
-| Reintroduction | From week 9 | One ingredient comes back every 14 days. Keeps filling in the diary. |
-| Result | After the last ingredient | Sees the list: safe / not safe. Downloads the vet report. Is offered the app plan (and later the food box). |
+| Onboarding | Week 0 | Creates an account and a dog profile. Answers the warning-sign check. Vet rules out fleas, mange and infections. Scans the old food. Gets a test plan (one new protein + one new side + premix). Gets links to the partner packs. 7 days of baseline diary. |
+| Switch | 5–7 days | Moves to the diet step by step. These days do not count. |
+| Elimination | Up to 8 weeks | Feeds only protein, side and premix. Fills in the diary every day (about 30 seconds). Logs slips and drugs. Ends when the weekly itch mean is below 2 and the dog is 14 days free of itch drugs. |
+| Provocation | Up to 14 days | Feeds the old food again. Relapse on 2 days in a row → back to the diet until below 2 → food allergy confirmed. No relapse → no food allergy. |
+| Single ingredients | Up to 14 days each | One ingredient at a time. 7 symptom-free days before each. Relapse → stop, recover, repeat once. |
+| Result | After the last ingredient | Sees the list: tolerated / not tolerated / not tested. Downloads the vet report. Is offered the app plan (and later the food box). |
 
 ## Screens (tabs from the presentation)
 
@@ -25,11 +28,14 @@ Background: [PROJECT_KNOWLEDGE.md](../../PROJECT_KNOWLEDGE.md), sections 5 and 1
 - Actions: “Fill in today’s diary”, “Scan a new pack”.
 
 ### Diary
-- Daily entry in about 30 seconds: itching, ears, stool, other symptoms, extra food given (yes/no), note, optional photo.
+- Daily entry in about 30 seconds: itch slider without numbers (0–10), stool events (scale 1–7), vomiting, extra food given (yes/no), itch drugs, note, optional photo.
+- Weekly: skin signs, ear signs, weight.
+- Old values are hidden while the owner enters today’s value.
 - History per day and per phase.
 
 ### List
-- Ingredients with status: **safe**, **not safe**, **in test**, **not tested yet**.
+- Ingredients with status: **tolerated**, **not tolerated**, **suspected**, **in test**, **not tested yet**.
+- We never say “safe”: the test can miss things.
 
 ### Report
 - Summary of the test for the vet as a PDF: dog, plan, phases, diary trends, result list.
@@ -40,10 +46,14 @@ Background: [PROJECT_KNOWLEDGE.md](../../PROJECT_KNOWLEDGE.md), sections 5 and 1
 - [ ] Dog profile (name, age, weight, breed, known reactions)
 - [ ] Scan old food / packs by barcode → ingredients
 - [ ] Test plan: choose a new protein and a new side the dog has not eaten (rules checked by a vet)
-- [ ] Phase logic: 56 days elimination, then one ingredient every 14 days
+- [ ] Warning-sign check and vet work-up before the start
+- [ ] Protein-free nutrient premix in the plan from day 0
+- [ ] Phase logic as in [test-logic.md](test-logic.md): elimination, provocation, back to diet, single ingredients
+- [ ] Relapse detection: 2 days in a row, shown as “suspected” until confirmed
+- [ ] Drug and slip log; marked weeks do not count
 - [ ] Daily diary (about 30 seconds)
 - [ ] Daily reminder notification
-- [ ] Result list (safe / not safe)
+- [ ] Result list (tolerated / not tolerated / not tested)
 - [ ] Vet report (PDF)
 - [ ] Links to partner packs in the shop (affiliate)
 - [ ] Clear note: “Pawfection does not diagnose.”
@@ -67,8 +77,11 @@ Background: [PROJECT_KNOWLEDGE.md](../../PROJECT_KNOWLEDGE.md), sections 5 and 1
 | `product_ingredients` | product_id, ingredient_id |
 | `food_history` | dog_id, product_id or ingredient_id, source (scan / manual) |
 | `test_plans` | id, dog_id, protein_id, side_id, start_date, status |
-| `test_steps` | id, test_plan_id, type (elimination / reintroduction), ingredient_id, start_date, end_date, result (tolerated / reaction / open) |
-| `diary_entries` | id, dog_id, date, itching (0–3), ears (0–3), stool (0–3), other_food (bool), note, photo_path |
+| `test_steps` | id, test_plan_id, type (baseline / switch / elimination / provocation / recovery / single_ingredient), ingredient_id, start_date, end_date, result (tolerated / suspected / confirmed / open) |
+| `diary_entries` | id, dog_id, date, created_at, rater, itch (0.0–10.0), note, photo_path |
+| `stool_events` | id, dog_id, time, score (1–7), blood_or_mucus (bool) |
+| `weekly_checks` | id, dog_id, week, skin_signs, ear_signs, weight_kg |
+| `events` | id, dog_id, start, end, type (slip / drug / infection / other), details |
 | `reports` | id, test_plan_id, created_at, file_path |
 
 Every table with dog data needs Row Level Security: owners only see their own dogs.
